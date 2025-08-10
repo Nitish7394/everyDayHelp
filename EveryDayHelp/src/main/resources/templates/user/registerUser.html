@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${title}"></title>
+    <!-- Global CSS -->
+    <th:block th:replace="~{fragments/common_css::commonCss}"></th:block>
+
+    <!-- Font Awesome CDN -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+    <!-- Global Header -->
+    <div th:replace="~{fragments/global_header :: body}"></div>
+
+    <!-- Success/Error Message -->
+    <h2 th:if="${msg}" th:text="${msg}" class="text-danger text-center mt-3"></h2>
+
+    <!-- Registration Form -->
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+
+                <div class="card shadow">
+                    <div class="card-header text-center bg-primary text-white">
+                        <h3><i class="fas fa-user-plus"></i> Register</h3>
+                    </div>
+
+                    <div class="card-body">
+                        <form method="post" action="/registerUser" enctype="multipart/form-data">
+
+                            <div class="mb-3">
+                                <label for="name" class="form-label"><i class="fas fa-user"></i> Name</label>
+                                <input type="text" class="form-control" id="name" required placeholder="Enter your name" name="name">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="email" class="form-label"><i class="fas fa-envelope"></i> Email</label>
+                                <input type="email" class="form-control" id="email" required placeholder="Enter your email" name="email">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="pwd" class="form-label"><i class="fas fa-lock"></i> Password</label>
+                                <input type="password" class="form-control" id="pwd" required placeholder="Enter password" name="password">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="phone" class="form-label"><i class="fas fa-phone"></i> Phone</label>
+                                <input type="number" class="form-control" id="phone" placeholder="Enter phone number" name="phone">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="address" class="form-label"><i class="fas fa-map-marker-alt"></i> Address</label>
+                                <textarea class="form-control" id="address" rows="4" required placeholder="Enter your address" name="address"></textarea>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="pic" class="form-label"><i class="fas fa-image"></i> Profile Picture</label>
+                                <input type="file" class="form-control" id="pic" name="profilepic">
+                            </div>
+
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-paper-plane"></i> Submit
+                                </button>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

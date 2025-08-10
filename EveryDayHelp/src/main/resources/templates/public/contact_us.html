@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${title}"></title>
+
+    <!-- Common CSS -->
+    <th:block th:replace="~{fragments/common_css::commonCss}"></th:block>
+
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            background-color: aqua;
+        }
+
+        .contact-form {
+            width: 100%;
+            max-width: 500px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .form-label i {
+            margin-right: 8px;
+            color: #007bff;
+        }
+
+        .btn-danger {
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 8px;
+        }
+
+        .btn-danger:hover {
+            background-color: #c82333;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Global Header -->
+    <div th:replace="~{fragments/global_header :: body}"></div>
+
+    <!-- Success Message -->
+    <h2 th:if="${msg}" th:text="${msg}" class="text-danger text-center mt-3"></h2>
+
+    <!-- Page Title -->
+    <div class="container-fluid py-3 text-center">
+        <h2><i class="fas fa-envelope-open-text"></i> Contact Form</h2>
+    </div>
+
+    <!-- Full screen flexbox to center form -->
+    <div class="d-flex justify-content-center align-items-center min-vh-80">
+        <div class="contact-form">
+            <form class="needs-validation" method="post" action="/contactUs">
+
+                <div class="mb-4">
+                    <label for="name" class="form-label"><i class="fas fa-user"></i>Your Name</label>
+                    <input type="text" placeholder="Enter your name" name="name" required class="form-control">
+                </div>
+
+                <div class="mb-4">
+                    <label for="email" class="form-label"><i class="fas fa-envelope"></i>Your E-Mail</label>
+                    <input type="email" placeholder="Enter your Email" name="email" required class="form-control">
+                </div>
+
+                <div class="mb-4">
+                    <label for="phone" class="form-label"><i class="fas fa-phone"></i>Your Phone Number</label>
+                    <input type="text" maxlength="10" placeholder="Enter your phone number" name="phone" required class="form-control">
+                </div>
+
+                <div class="mb-4">
+                    <label for="question" class="form-label"><i class="fas fa-question-circle"></i>Ask Your Question</label>
+                    <textarea rows="3" class="form-control" name="question" placeholder="Your Question here" required></textarea>
+                </div>
+
+                <div class="text-center">
+                    <button class="btn btn-danger"><i class="fas fa-paper-plane"></i> Submit</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+</body>
+
+</html>

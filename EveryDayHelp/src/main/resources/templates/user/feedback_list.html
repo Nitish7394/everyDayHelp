@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>All Feedback</title>
+</head>
+<body>
+
+<h2>User Feedback (Highest Rated First)</h2>
+
+<table border="1">
+    <tr>
+        <th>Email</th>
+        <th>Name</th>
+        <th>Rating</th>
+        <th>Remarks</th>
+    </tr>
+    <tr th:each="fb : ${feedbackList}">
+        <td th:text="${fb.email}">email</td>
+        <td th:text="${fb.name}">name</td>
+        <td th:text="${fb.rating}">rating</td>
+        <td th:text="${fb.remarks}">remarks</td>
+    </tr>
+</table>
+
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${title}"></title>
+
+    <!-- Bootstrap CSS already linked via commonCss -->
+    <th:block th:replace="~{fragments/common_css::commonCss}"></th:block>
+
+    <style>
+        body {
+            background-color: #e3f2fd; /* Light Blue background */
+        }
+
+        .main-body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 0;
+        }
+
+        .user-table-container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            max-width: 1000px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        table {
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+<div th:replace="~{fragments/admin_header :: body}"></div>
+    <!-- Page Body -->
+    <div class="main-body">
+        <div class="user-table-container">
+            <h1> CONTACTS LIST </h1>
+            <table class="table table-bordered table-hover table-striped">
+                <thead class="thead-dark">
+                    <tr>
+                        <th scope="col">Name</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">Phone</th>
+                        <th scope="col">Question</th>
+                        <th scope="col">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="contact : ${contacts}">
+                        <td th:text="${contact.name}"></td>
+                        <td th:text="${contact.email}"></td>
+                        <td th:text="${contact.phone}"></td>
+                        <td th:text="${contact.question}"></td>
+                        <td>
+                         <a th:href="@{/admin/deleteContact(contact_id=${contact.contact_id})}">Delete</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div th:replace="~{fragments/footer::footerFragment}"></div>
+</body>
+
+</html>

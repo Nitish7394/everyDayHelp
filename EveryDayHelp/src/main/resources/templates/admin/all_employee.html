@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${title}"></title>
+
+    <!-- Bootstrap CSS already linked via commonCss -->
+    <th:block th:replace="~{fragments/common_css::commonCss}"></th:block>
+
+    <style>
+        body {
+            background-color: #e3f2fd;
+        }
+
+        .main-body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 0;
+        }
+
+        .user-table-container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 95%;
+            max-width: 1200px;
+            overflow-x: auto; /* Important: Enables horizontal scroll */
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        table {
+            width: 100%;
+            white-space: nowrap; /* Important: Prevents text wrapping, keeps table width */
+        }
+    </style>
+</head>
+
+<body>
+<div th:replace="~{fragments/admin_header :: body}"></div>
+    <!-- Page Body -->
+    <div class="main-body">
+        <div class="user-table-container">
+            <h1> Employee LIST </h1>
+            <div style="overflow-x: auto;">
+                <table class="table table-bordered table-hover table-striped">
+                    <thead class="thead-dark">
+                        <tr>
+                            <th scope="col">Name</th>
+                            <th scope="col">Employee ID</th>
+                            <th scope="col">Phone</th>
+                            <th scope="col">Employee Type</th>
+                            <th scope="col">Qualification</th>
+                            <th scope="col">Service Type</th>
+                            <th scope="col">Description</th>
+                            <th scope="col">PIC</th>
+                            <th scope="col">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="employee : ${employees}">
+                            <td th:text="${employee.name}"></td>
+                            <td th:text="${employee.employeeId}"></td>
+                            <td th:text="${employee.phone}"></td>
+                            <td th:text="${employee.employee_type}"></td>
+                            <td th:text="${employee.qualification}"></td>
+                            <td th:text="${employee.service_type}"></td>
+                            <td th:text="${employee.description}"></td>
+                            <td><img th:src="@{'/'+${employee.employee_pic}}" style="width:100px;height:100%"></td>
+                            
+                         <td>
+                        <a th:href="@{/admin/deleteEmployee(employeeId=${employee.employeeId})}" class="btn btn-danger">Delete</a>
+                        <a th:href="@{/admin/editEmployee(employeeId=${employee.employeeId})}" class="btn btn-success">Edit</a>
+                        </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="~{fragments/footer::footerFragment}"></div>
+</body>
+
+</html>

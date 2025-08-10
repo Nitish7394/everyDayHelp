@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Home</title>
+    <th:block th:replace="~{fragments/common_css::commonCss}"></th:block>
+
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background-color: aqua;
+        }
+
+        .content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Include Admin Header -->
+    <div th:replace="~{fragments/admin_header :: body}"></div>
+
+    <!-- Page Body -->
+    <div class="content">
+        <h1>Welcome to Admin Home Page</h1>
+        <br> 
+        <h2 th:text="'Hello '+${adminInfo.email}"></h2>
+        
+    </div>
+
+    <!-- Include Footer -->
+    <div th:replace="~{fragments/footer::footerFragment}"></div>
+
+</body>
+
+</html>

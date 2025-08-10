@@ -1,0 +1,11 @@
+@charset "UTF-8";
+
+html,body{
+	min-height:100vh;
+	display:flex;
+	flex-direction:column;
+	background-color:cyan;
+}
+.main-body{
+	flex:1
+}

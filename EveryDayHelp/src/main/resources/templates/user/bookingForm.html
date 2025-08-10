@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Booking Form</title>
+</head>
+<body>
+    <h2>Book Service</h2>
+
+    <form th:action="@{/book/submit}" method="post" th:object="${booking}">
+
+        <!-- Display and submit employeeType -->
+        <label>Employee Type:</label>
+        <input type="text" th:field="*{employeeType}" readonly /><br><br>
+
+        <!-- Display and submit serviceType -->
+        <label>Service Type:</label>
+        <input type="text" th:field="*{serviceType}" readonly /><br><br>
+
+        <!-- Display and submit email -->
+        <label>Email:</label>
+        <input type="email" th:field="*{email}" readonly /><br><br>
+
+        <!-- User message -->
+        <label>Your Message:</label><br>
+        <textarea th:field="*{userMessage}" rows="4" cols="50" required></textarea><br><br>
+
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>

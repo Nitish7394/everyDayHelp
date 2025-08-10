@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Feedback Form</title>
+    <style>
+        .star-rating input[type="radio"] {
+            display: none;
+        }
+        .star-rating label {
+            font-size: 24px;
+            color: gray;
+            cursor: pointer;
+        }
+        .star-rating input:checked ~ label {
+            color: gold;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Give Feedback</h2>
+<form th:action="@{/submitFeedback}" th:object="${feedback}" method="post">
+
+    <label>Email:</label>
+    <input type="text" th:field="*{email}" readonly/><br>
+
+    <label>Name:</label>
+    <input type="text" th:field="*{name}" readonly/><br>
+
+    <label>Rating:</label>
+    <div class="star-rating">
+        <input type="radio" th:field="*{rating}" value="5" id="star5"><label for="star5">★</label>
+        <input type="radio" th:field="*{rating}" value="4" id="star4"><label for="star4">★</label>
+        <input type="radio" th:field="*{rating}" value="3" id="star3"><label for="star3">★</label>
+        <input type="radio" th:field="*{rating}" value="2" id="star2"><label for="star2">★</label>
+        <input type="radio" th:field="*{rating}" value="1" id="star1"><label for="star1">★</label>
+    </div>
+
+    <label>Remarks:</label><br>
+    <textarea th:field="*{remarks}" rows="4" cols="50" placeholder="Your feedback..."></textarea><br>
+
+    <button type="submit">Submit Feedback</button>
+</form>
+
+</body>
+</html>

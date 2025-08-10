@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Insert Notices here</title>
+
+    <!-- Bootstrap CSS already linked via commonCss -->
+    <th:block th:replace="~{fragments/common_css::commonCss}"></th:block>
+
+    <style>
+        body {
+            background: linear-gradient(to right, #74ebd5, #acb6e5);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column; /* Important for footer positioning */
+            justify-content: space-between; /* Push footer to bottom */
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .content-wrapper {
+            flex: 1; /* This will push the footer down */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Your existing CSS remains unchanged */
+        .container {
+            margin-bottom: 20px;
+        }
+
+        .conatiner-fluid {
+            width: 100%;
+            max-width: 500px;
+            background-color: white;
+            padding: 30px;
+            box-shadow: 5px 5px 15px rgba(48, 207, 227, 0.5), -5px -5px 15px rgba(48, 207, 227, 0.5);
+            border-radius: 15px;
+        }
+
+        form {
+            margin: 5%;
+        }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 10px 15px;
+            margin-bottom: 20px;
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            background-color: #f8f9fa;
+            font-size: 16px;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #30cfe3;
+            box-shadow: 0 0 5px #30cfe3;
+            background-color: white;
+        }
+
+        button {
+            background-color: #30cfe3;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #28b0c7;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 2%;
+            color: black;
+            font-family: cursive;
+        }
+    </style>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+
+<body>
+
+    <!-- Page Content Wrapper -->
+    <div class="content-wrapper">
+        <h2 th:if="${msg}" th:text="${msg}" class="text-danger text-center"></h2>
+
+        <div class="d-flex">
+            <div class="container">
+                <h1><b>Add Notices Here</b></h1>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-center">
+            <div class="conatiner-fluid mt-5">
+
+                <p id="msg1" th:text="${msg}" style="display:none"></p>
+
+                <div th:if="${msg}">
+                    <script th:inline="javascript">
+                        let message = document.getElementById('msg1').textContent;
+                        Swal.fire({
+                            title: "Notice Message",
+                            text: message,
+                            icon: "success"
+                        });
+                    </script>
+                </div>
+
+                <form method="post" th:object="${noticeObj}" th:action="@{/admin/postNotice}">
+                    <div class="form-floating mb-4">
+                        <input type="text" th:field="*{title}" placeholder="Enter Notice Title">
+                    </div>
+                    <div class="form-floating mb-5">
+                        <textarea name="description" th:field="*{Description}" placeholder="Enter Notice Description" rows="5"></textarea>
+                    </div>
+                    <div class="text-center">
+                        <button>Add Notice</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <div th:replace="~{fragments/footer::footerFragment}"></div>
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>All Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        .card {
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h2>Available Services</h2>
+    <form th:action="@{/fetch-services}" method="get">
+        <label>Employee Type:</label>
+        <select name="type">
+            <option value="">-- Select Employee Type --</option>
+            <option value="plumber">Plumber</option>
+            <option value="maid">Maid</option>
+            <option value="electrician">Electrician</option>
+            <option value="sweeper">Sweeper</option>
+            
+        </select>
+
+        <label>Service Type:</label>
+        <select name="serviceType">
+            <option value="">-- Select Service Type --</option>
+            <option value="shortTermService">Short Term</option>
+            <option value="longTermService">Long Term</option>
+
+        </select>
+
+        <button type="submit">Search</button>
+    </form>
+
+    <div th:if="${employees != null}">
+        <h3>Results:</h3>
+        <div th:each="emp : ${employees}" class="card">
+           <p><strong>Employee Type:</strong> <span th:text="${emp.employee_type}"></span></p>
+         <p><strong>Charges:</strong> ₹<span th:text="${emp.charges}"></span></p>
+        <p><strong>Description:</strong> <span th:text="${emp.description}"></span></p>
+
+
+<form th:action="@{/book/service}" method="post">
+    <input type="hidden" name="employeeType" th:value="${emp.employee_type}" />
+    <input type="hidden" name="serviceType" th:value="${emp.service_type}" />
+    <button type="submit">Book</button>
+</form>
+
+
+
+        </div>
+    </div>
+</body>
+</html>
